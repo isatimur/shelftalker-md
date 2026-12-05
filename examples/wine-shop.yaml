@@ -1,0 +1,68 @@
+# Cave des Quatre Vents: a fictional natural wine shop.
+# Prices are in euros, shown the French way (19,50 €). Sizes in cl give a price per litre.
+$schema: ../schema/shelftalker-md.schema.json
+shop: Cave des Quatre Vents
+currency: EUR
+lang: fr
+locale: fr-FR
+theme: chalk
+layout: talker
+paper: a4
+products:
+  - product: Sous la Lune
+    maker: Domaine des Hautes Fougères
+    origin: Loire
+    size: 75 cl
+    price: 19.50
+    note: Bulles fines, pomme verte, finale salée. À boire bien frais avec des huîtres.
+    by: Camille
+    tags: [staff pick, vegan]
+  - product: Pierre qui Roule
+    maker: Clos du Moulin Gris
+    origin: Beaujolais
+    size: 75 cl
+    price: 16.90
+    was: 21.00
+    note: Gamay croquant, fruits rouges, poivre. Une bouteille pour les pique-niques.
+    by: Hugo
+    tags: [local]
+  - product: Les Petites Heures
+    maker: Vignes de Saint-Aubin
+    origin: Bourgogne
+    size: 75 cl
+    price: 34.00
+    note: Un chardonnay tendu comme une corde. Ouvrez-le une heure avant.
+    by: Camille
+    tags: [new]
+  - product: Orange Mécanique
+    maker: Domaine des Hautes Fougères
+    origin: Loire
+    size: 75 cl
+    price: 22.00
+    note: Macération de quinze jours, écorce d'orange, thé noir. Surprenant avec un tajine.
+    by: Inès
+    tags: [staff pick, vegan]
+  - product: Cidre des Trois Pommiers
+    maker: Ferme de la Combe
+    origin: Normandie
+    size: 3 x 33 cl
+    price: 11.40
+    note: Sec, vif, un peu sauvage. Le cidre qu'on boit sans réfléchir.
+    by: Hugo
+    tags: [local, organic]
+  - product: Rosé de Nuit
+    maker: Clos du Moulin Gris
+    origin: Provence
+    size: 75 cl
+    price: 15.50
+    was: 18.00
+    note: Pâle comme un soir d'été. Fraise des bois et sel marin.
+    by: Inès
+  - product: Vin de Soif
+    maker: Vignes de Saint-Aubin
+    origin: Languedoc
+    size: 1 l
+    price: 12.00
+    note: Le litre de la semaine. Rouge léger, à servir frais.
+    by: Camille
+    tags: [staff pick]

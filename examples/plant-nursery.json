@@ -1,0 +1,75 @@
+{
+  "$schema": "../schema/shelftalker-md.schema.json",
+  "shop": "Fernbank Plant Nursery",
+  "currency": "USD",
+  "lang": "en",
+  "locale": "en-US",
+  "theme": "rustic",
+  "layout": "talker",
+  "paper": "letter",
+  "products": [
+    {
+      "product": "Lemon Balm",
+      "maker": "Melissa officinalis",
+      "origin": "Grown on site",
+      "price": 6.5,
+      "note": "Bees love it. Cut it back in June and it comes back greener.",
+      "by": "Dana",
+      "tags": ["local", "organic"],
+      "copies": 2
+    },
+    {
+      "product": "Hidcote Lavender",
+      "maker": "Lavandula angustifolia",
+      "origin": "Grown on site",
+      "price": 9.0,
+      "was": 12.0,
+      "note": "Full sun, poor soil, no fuss. Smells like a clean linen cupboard.",
+      "by": "Dana",
+      "tags": ["staff pick"]
+    },
+    {
+      "product": "Fern, Hart's Tongue",
+      "maker": "Asplenium scolopendrium",
+      "origin": "Shade house",
+      "price": 14.5,
+      "note": "Glossy fronds for the dark corner nothing else will grow in.",
+      "by": "Rafael",
+      "tags": ["new"]
+    },
+    {
+      "product": "Sungold Tomato, Seedling",
+      "maker": "Heirloom",
+      "origin": "Grown on site",
+      "price": 4.25,
+      "note": "The sweetest cherry tomato we grow. Plant out after the last frost.",
+      "by": "Rafael",
+      "tags": ["local", "vegan"],
+      "copies": 3
+    },
+    {
+      "product": "Meadow Wildflower Mix",
+      "maker": "Seed packet",
+      "origin": "Mixed annuals",
+      "size": "400 pcs",
+      "price": 3.95,
+      "tags": ["new"]
+    },
+    {
+      "product": "Dwarf Sunflower Seeds",
+      "maker": "Seed packet",
+      "origin": "Saved from our own plants",
+      "size": "40 pcs",
+      "price": 2.5,
+      "was": 3.25,
+      "tags": ["local"]
+    },
+    {
+      "product": "Terracotta Pot, 6 in",
+      "maker": "Fernbank Workshop",
+      "origin": "Hand thrown",
+      "price": 11.0,
+      "tags": ["staff pick"]
+    }
+  ]
+}

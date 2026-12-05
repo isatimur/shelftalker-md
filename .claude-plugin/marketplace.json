@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "shelftalker-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a product list into shelf talkers and price tags for a small shop. Install via /plugin marketplace add isatimur/shelftalker-md or npx skills add isatimur/shelftalker-md.",
+  "plugins": [
+    {
+      "name": "shelftalker-md",
+      "source": "./",
+      "description": "shelftalker-md skill: product list → validate → theme previews → print-ready sheets of shelf talkers and price tags.",
+      "homepage": "https://isatimur.github.io/shelftalker-md/",
+      "license": "MIT",
+      "keywords": ["retail", "price-tags", "printable", "agent-skill"]
+    }
+  ]
+}

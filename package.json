@@ -1,0 +1,50 @@
+{
+  "name": "shelftalker-md",
+  "version": "0.1.0",
+  "description": "Turn a product list into shelf talkers and price tags for a small shop. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "shelftalker-md": "cli/shelftalker-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-repo.mjs",
+    "print-check": "node scripts/print-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "og": "node scripts/og/render-og.mjs",
+    "shots": "node scripts/shoot-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "retail",
+    "price-tags",
+    "shelf-talker",
+    "printable",
+    "html",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/shelftalker-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/shelftalker-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/shelftalker-md/issues"
+  },
+  "license": "MIT"
+}

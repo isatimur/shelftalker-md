@@ -1,0 +1,18 @@
+# shop: Moss Lane Cheese Counter
+# currency: GBP
+# lang: en
+# locale: en-GB
+# theme: market
+# layout: tag-l
+# paper: a4
+product,maker,origin,size,price,was,tags,copies
+Wensleydale Blue,Hollin Farm Dairy,Yorkshire,200 g,5.40,,local;staff pick,
+Smoked Cheddar,Barrow Hill Creamery,Somerset,250 g,4.95,5.95,,
+Goat's Curd,Little Ash Goats,Devon,150 g,4.20,,new;vegetarian,2
+Ewe's Milk Tomme,Tarn Valley Cheeses,Cumbria,300 g,8.70,,local,
+Raclette Rounds,Alpine Pantry,Switzerland,400 g,9.60,11.20,,
+Cave-Aged Gouda,Oldmoor Dairy,Lincolnshire,500 g,11.25,,staff pick,
+Fresh Ricotta,Little Ash Goats,Devon,250 g,3.10,,new,
+Oat Biscuits for Cheese,Millstone Bakery,Lancashire,6 x 40 g,3.75,,vegan;local,
+"Crumbly Lancashire, mild",Hollin Farm Dairy,Lancashire,200 g,3.95,,local,
+Quince Paste,Orchard Row,Kent,120 g,2.85,,,

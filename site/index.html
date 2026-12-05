@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelftalker MD · Turn a product list into shelf talkers and price tags for a small shop.</title>
+<meta name="description" content="Turn a product list into shelf talkers and price tags for a small shop. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/shelftalker-md/">
+<meta name="theme-color" content="#14201a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shelftalker MD">
+<meta property="og:description" content="Turn a product list into shelf talkers and price tags for a small shop.">
+<meta property="og:url" content="https://isatimur.github.io/shelftalker-md/">
+<meta property="og:image" content="https://isatimur.github.io/shelftalker-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Shelftalker MD: sheets of shelf talkers and price tags, cut to size with crop marks.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="dark">
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="shelftalker-md home">shelftalker<b>·</b>md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/shelftalker-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow tag-label">Open-source agent skill</p>
+        <h1>Turn a product list into <em>shelf talkers and price tags</em> for a small shop.</h1>
+        <p class="lede">Give your coding agent a CSV of what you sell. It checks every price and prints sheets of cards you can cut to size, with crop marks, on A4 or Letter.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/shelftalker-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code class="cmd">npx github:isatimur/shelftalker-md render shelf.csv</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-a" href="examples/bookshop-picks.html"><img src="shots/hero-books.jpg" width="1191" height="1685" alt="An A4 sheet of four kraft-paper shelf talkers for a bookshop, each with a taped handwritten staff note, with crop marks in the margin"></a>
+        <a class="sheet sheet-b" href="examples/wine-shop.html"><img src="shots/hero-wine.jpg" width="1191" height="1685" alt="An A4 sheet of four chalkboard shelf talkers for a wine shop, in French, with prices in euros and a price per litre"></a>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="band" aria-label="What it checks">
+  <div class="wrap">
+    <ul class="facts">
+      <li><b>Prices checked.</b> A missing price, or a sale above the old price, stops the run.</li>
+      <li><b>Unit prices.</b> Give a size. Get the price per kg, litre or 100 g.</li>
+      <li><b>€ £ $ ¥.</b> Numbers and words follow the shop's language.</li>
+      <li><b>Cut-to-size.</b> N-up on A4 and Letter, with crop marks.</li>
+    </ul>
+  </div>
+</div>
+
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How it works</h2>
+    <p class="section-lede">Say what you sell. The agent does the typing and the checking. You print and cut.</p>
+    <ol class="steps">
+      <li>
+        <h3>Write your list</h3>
+        <p>A CSV, YAML or JSON file. Only the product and the price are required.</p>
+        <pre>product,size,price,was,tags
+Wensleydale Blue,200 g,5.40,,local
+Smoked Cheddar,250 g,4.95,5.95,</pre>
+      </li>
+      <li>
+        <h3>Check it</h3>
+        <p>The engine stops on a missing price or a sale price higher than the original.</p>
+        <pre>error: shelf.csv: 2 problems
+  - product 1 ("Goat curd"): <span class="warn">the price is missing</span>
+  - product 2 ("Smoked cheddar"): <span class="warn">the sale price 6.5 is higher than the original price 4.95</span></pre>
+      </li>
+      <li>
+        <h3>Print and cut</h3>
+        <p>Pick a theme from a side-by-side preview. Open the sheets, print at 100%, cut on the marks.</p>
+        <pre>wrote cards.html: 11 cards (price tag, large) on 2 A4 sheets (3 x 3 per sheet), theme market</pre>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="layouts-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="layouts-title">Five card sizes</h2>
+      <p class="section-lede">One product, five ways to show it. Cards touch, so you cut once along each line.</p>
+      <table class="layouts-table">
+        <thead><tr><th scope="col">Layout</th><th scope="col">Size</th><th scope="col">A4 / Letter</th></tr></thead>
+        <tbody>
+          <tr><td>talker</td><td>90 × 120 mm</td><td>4 / 4</td></tr>
+          <tr><td>tag-l</td><td>60 × 85 mm</td><td>9 / 9</td></tr>
+          <tr><td>tag-m</td><td>45 × 60 mm</td><td>16 / 16</td></tr>
+          <tr><td>tag-s</td><td>30 × 40 mm</td><td>36 / 36</td></tr>
+          <tr><td>strip</td><td>95 × 25 mm</td><td>22 / 20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="shot"><img src="shots/layouts.jpg" width="2046" height="758" loading="lazy" alt="One kraft-paper product shown in all five layouts: a tall shelf talker with a taped note, then a large, a medium and a small price tag, and a shelf-edge strip"></div>
+  </div>
+</section>
+
+<section id="themes" aria-labelledby="themes-title">
+  <div class="wrap">
+    <h2 id="themes-title">Five themes, five shops</h2>
+    <p class="section-lede">Each theme has its own type, palette and look. Every image is real output from the engine. Open one to see its sheets.</p>
+    <div class="themes">
+      <figure>
+        <a href="examples/bookshop-picks.html"><img src="shots/kraft.jpg" loading="lazy" width="1038" height="938" alt="Kraft theme: a brown paper shelf talker with a taped handwritten note, a price tag and a strip"></a>
+        <figcaption><b>kraft</b>Indie bookshop. Stitched border, rubber-stamp tags, a taped note.</figcaption>
+      </figure>
+      <figure>
+        <a href="examples/wine-shop.html"><img src="shots/chalk.jpg" loading="lazy" width="1038" height="938" alt="Chalk theme: a slate chalkboard shelf talker in French with pastel tags and a yellow chalk price"></a>
+        <figcaption><b>chalk</b>Natural wine shop. Slate board, tall chalk lettering.</figcaption>
+      </figure>
+      <figure>
+        <a href="examples/cheese-counter.html"><img src="shots/market.jpg" loading="lazy" width="1038" height="938" alt="Market theme: a green striped awning, loud condensed type and a yellow price band"></a>
+        <figcaption><b>market</b>Deli and grocer. Awning stripes, a sunflower price band.</figcaption>
+      </figure>
+      <figure>
+        <a href="examples/stationery-ja.html"><img src="shots/minimal.jpg" loading="lazy" width="1038" height="938" alt="Minimal theme: a pale grey card with Japanese product names, hairline rules and a cobalt yen price"></a>
+        <figcaption><b>minimal</b>Design store. Hairlines, mono labels, one cobalt price.</figcaption>
+      </figure>
+      <figure>
+        <a href="examples/farm-shop.html"><img src="shots/rustic.jpg" loading="lazy" width="1038" height="938" alt="Rustic theme: whitewashed boards with a barn-red frame, a slab-serif name and a stamped euro price"></a>
+        <figcaption><b>rustic</b>Farm shop. Painted frame, nail heads, a stamped price.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="examples" class="alt" aria-labelledby="examples-title">
+  <div class="wrap">
+    <h2 id="examples-title">Six example shops</h2>
+    <p class="section-lede">All invented. Each opens as the sheets you would print.</p>
+    <div class="examples">
+      <a href="examples/bookshop-picks.html"><img src="shots/ex-bookshop-picks.jpg" loading="lazy" width="1191" height="1685" alt="Sheet of kraft shelf talkers for Lantern and Quill Books"><div><b>Lantern &amp; Quill Books</b><span>Staff picks, in pounds. JSON.</span></div></a>
+      <a href="examples/wine-shop.html"><img src="shots/ex-wine-shop.jpg" loading="lazy" width="1191" height="1685" alt="Sheet of chalkboard shelf talkers for Cave des Quatre Vents"><div><b>Cave des Quatre Vents</b><span>Natural wine, in French and euros, price per litre. YAML.</span></div></a>
+      <a href="examples/cheese-counter.html"><img src="shots/ex-cheese-counter.jpg" loading="lazy" width="1191" height="1685" alt="Sheet of green and yellow price tags for Moss Lane Cheese Counter"><div><b>Moss Lane Cheese Counter</b><span>Price tags with a sale and price per kilo. CSV.</span></div></a>
+      <a href="examples/plant-nursery.html"><img src="shots/ex-plant-nursery.jpg" loading="lazy" width="1224" height="1584" alt="Sheet of rustic shelf talkers for Fernbank Plant Nursery"><div><b>Fernbank Plant Nursery</b><span>Plants and seed packets, in dollars. JSON.</span></div></a>
+      <a href="examples/stationery-ja.html"><img src="shots/ex-stationery-ja.jpg" loading="lazy" width="1191" height="1685" alt="Sheet of minimal shelf talkers with Japanese text for a stationery shop"><div><b>文具店 こもれび堂</b><span>Japanese stationery, in yen, price per 100 ml. JSON.</span></div></a>
+      <a href="examples/farm-shop.html"><img src="shots/ex-farm-shop.jpg" loading="lazy" width="1191" height="1685" alt="Sheet of rustic shelf talkers in German for Hofladen am Birkenweg"><div><b>Hofladen am Birkenweg</b><span>Farm shop, in German and euros. YAML.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <h2 id="install-title">Install</h2>
+    <div class="install">
+      <div>
+        <h3>Claude Code plugin</h3>
+        <pre class="box"><code>/plugin marketplace add isatimur/shelftalker-md
+/plugin install shelftalker-md@shelftalker-md</code></pre>
+      </div>
+      <div>
+        <h3>Any agent, via skills.sh</h3>
+        <pre class="box"><code>npx skills add isatimur/shelftalker-md</code></pre>
+      </div>
+      <div>
+        <h3>Command line</h3>
+        <pre class="box"><code>npx github:isatimur/shelftalker-md render shelf.csv --out cards.html</code></pre>
+      </div>
+    </div>
+    <p class="note">Node 20 or newer. Nothing else to install.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">shelftalker<b>·</b>md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/shelftalker-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

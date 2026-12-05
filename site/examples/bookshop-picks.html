@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern &amp; Quill Books · Shelf talker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Special+Elite&amp;family=Caveat:wght@500;700&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--pw:210mm;--ph:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cdc8bf;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:32px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.sheet{position:relative;flex:none;width:var(--pw);height:var(--ph);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.18)}
+.marks{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph)}
+.marks path{fill:none;stroke:#000;stroke-width:.18;stroke-linecap:butt}
+.slug{position:absolute;bottom:4mm;font:5.5pt/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#6b6b6b;letter-spacing:.02em;white-space:nowrap}
+.card{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);overflow:hidden;font-size:calc(var(--fs) * var(--scale,1));line-height:1.2;overflow-wrap:anywhere;font-synthesis:none}
+.c-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--pad,1.4em);overflow:hidden}
+.c-in>*{flex:none;min-width:0}
+.c-note{flex:0 1 auto;min-height:0;margin-block:auto}
+.c-buy{margin-top:auto}
+.card.l-strip .c-buy{margin-top:0}
+.c-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35em}
+.c-buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .6em}
+.c-buy .c-unit{flex:1 1 100%}
+.c-price{white-space:nowrap}
+.c-name{display:block;overflow-wrap:normal;word-break:normal}
+.c-lbl{font-size:.7em}
+.c-price .c-lbl{display:none}
+.card{--kn:1;--kp:1;--kpad:1}
+.card.l-tag-l{--kn:1;--kp:1.1;--kpad:.9}
+.card.l-tag-m{--kn:1.05;--kp:1.25;--kpad:.8}
+.card.l-tag-s{--kn:1;--kp:1.3;--kpad:.7}
+.card.l-strip{--kn:1.05;--kp:1;--kpad:.9}
+.card.l-tag-l .c-note,.card.l-tag-m .c-note,.card.l-tag-s .c-note,.card.l-strip .c-note,.card.l-strip .c-shop{display:none}
+.card.l-tag-m .c-maker,.card.l-tag-m .c-origin,.card.l-tag-m .c-shop,.card.l-tag-m .c-save{display:none}
+.card.l-tag-m .c-tag:nth-child(n+2){display:none}
+.card.l-tag-s .c-top,.card.l-tag-s .c-maker,.card.l-tag-s .c-meta,.card.l-tag-s .c-shop,.card.l-tag-s .c-unit,.card.l-tag-s .c-save,.card.l-tag-s .c-lbl{display:none}
+.card.l-strip .c-tag:nth-child(n+2),.card.l-strip .c-maker,.card.l-strip .c-meta{display:none}
+.card.l-tag-s .c-was{font-size:1.25em}
+.card.l-strip .c-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:1em;row-gap:.3em}
+.card.l-strip .c-top{grid-area:1/1}
+.card.l-strip .c-head{grid-area:2/1;min-width:0}
+.card.l-strip .c-buy{grid-area:1/2/3/3;justify-content:flex-end;text-align:end}
+.card.l-strip .c-buy .c-unit{flex:1 1 100%}
+.pv{display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:2.2rem 2rem 1.8rem;background:#d9d4ca}
+.pv .set{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:1.6rem}
+.pv .card{position:relative;left:auto;top:auto;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 30px rgba(0,0,0,.2)}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+@media print{
+  html,body{width:var(--pw)}
+  body{display:block;background:none;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.theme-kraft{--pad:calc(1.75em * var(--kpad));color:#2b1b0f;font-family:"Libre Caslon Text","Iowan Old Style",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 35%,rgba(255,236,200,.34),rgba(96,58,20,.16) 85%),#c9a272}
+.theme-kraft .c-in::before{content:"";position:absolute;inset:.7em;border:.09em dashed rgba(43,27,15,.5);border-radius:.55em;pointer-events:none}
+.theme-kraft .c-tags{gap:.5em}
+.theme-kraft .c-tag{font:400 .7em/1 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.14em;text-transform:uppercase;color:#a3281a;border:.15em solid #a3281a;padding:.4em .6em .32em;border-radius:.22em;transform:rotate(-2.2deg);background:rgba(255,244,222,.3)}
+.theme-kraft .c-tag:nth-child(even){transform:rotate(1.6deg)}
+.theme-kraft .c-tag.t-new{color:#1c3d8f;border-color:#1c3d8f}
+.theme-kraft .c-tag.t-local,.theme-kraft .c-tag.t-vegan,.theme-kraft .c-tag.t-organic{color:#2c5f34;border-color:#2c5f34}
+.theme-kraft .c-head{margin-top:.95em}
+.theme-kraft .c-maker{font:400 .72em/1.25 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.13em;text-transform:uppercase;opacity:.8}
+.theme-kraft .c-name{margin-top:.28em;font-weight:700;font-size:calc(2.05em * var(--kn));line-height:1.05;letter-spacing:-.005em}
+.theme-kraft .c-meta{margin-top:.55em;font-style:italic;font-size:.84em;line-height:1.25;opacity:.88}
+.theme-kraft .c-meta span+span::before{content:" · "}
+.theme-kraft .c-note{position:relative;margin-inline:.15em;padding:1em 1.05em .8em;background:#fbf8f0;color:#1c3d8f;font-family:"Caveat","Klee One","Hiragino Maru Gothic ProN","Noto Sans JP","Noto Naskh Arabic",cursive;transform:rotate(-1.3deg);box-shadow:0 .1em .35em rgba(60,35,10,.38)}
+.theme-kraft .c-note::before{content:"";position:absolute;top:-.85em;left:50%;width:4.4em;height:1.5em;margin-left:-2.2em;background:rgba(238,214,140,.78);transform:rotate(2.5deg);box-shadow:0 0 .2em rgba(60,35,10,.2)}
+.theme-kraft .c-text{font-size:1.42em;font-weight:500;line-height:1.08}
+.theme-kraft .c-by{margin-top:.35em;text-align:end;font-size:1.2em;font-weight:700;line-height:1}
+.theme-kraft .c-by::before{content:"– "}
+.theme-kraft .c-buy{align-items:flex-end;justify-content:space-between;border-top:.09em solid rgba(43,27,15,.55);padding-top:.75em}
+.theme-kraft .c-price{font-weight:700;font-size:calc(3.1em * var(--kp));line-height:.95;letter-spacing:-.02em}
+.theme-kraft .c-price .cur{font-size:.48em;vertical-align:top;position:relative;top:.2em;margin-inline-end:.08em}
+.theme-kraft .c-price .dec{font-size:.46em;vertical-align:top;position:relative;top:.25em;margin-inline-start:.05em}
+.theme-kraft .c-price .c-lbl{display:inline;font:400 .22em/1 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.12em;text-transform:uppercase;margin-inline-end:.9em;vertical-align:.4em}
+.theme-kraft .c-was{order:-1;flex:1 1 100%;font:400 .85em/1 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;color:#a3281a}
+.theme-kraft .c-was .c-lbl{font-size:.85em;margin-inline-end:.3em}
+.theme-kraft .c-was s{text-decoration-thickness:.1em}
+.theme-kraft .c-save{font:400 .66em/1 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;text-transform:uppercase;letter-spacing:.1em;color:#a3281a;border:.15em solid #a3281a;border-radius:.25em;padding:.4em .55em .32em;transform:rotate(-4deg)}
+.theme-kraft .c-unit{font:400 .72em/1.2 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;opacity:.82}
+.theme-kraft .c-shop{margin-top:.85em;text-align:center;font:400 .64em/1 "Special Elite","Courier New","Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.2em;text-transform:uppercase;opacity:.72}
+.theme-kraft.l-tag-l .c-head{margin-top:.7em}
+.theme-kraft.l-tag-l .c-meta{margin-bottom:.8em}
+.theme-kraft.l-tag-m .c-name,.theme-kraft.l-tag-s .c-name{font-size:calc(1.85em * var(--kn))}
+.theme-kraft.l-tag-m .c-in::before,.theme-kraft.l-tag-s .c-in::before{inset:.5em}
+.theme-kraft.l-tag-m .c-head{margin-top:.6em}
+.theme-kraft.l-tag-s .c-buy{border-top:0;padding-top:0;justify-content:flex-start;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:.15em}
+.theme-kraft.l-tag-s .c-price{font-size:calc(2.9em * var(--kp))}
+.theme-kraft.l-strip .c-head{margin-top:0}
+.theme-kraft.l-strip .c-in::before{inset:.45em}
+.theme-kraft.l-strip .c-name{font-size:calc(1.75em * var(--kn));margin-top:.1em}
+.theme-kraft.l-strip .c-meta{margin-top:.25em}
+.theme-kraft.l-strip .c-buy{border-top:0;padding-top:0;justify-content:flex-end;align-items:baseline}
+.theme-kraft.l-strip .c-price{font-size:3em}
+.theme-kraft.l-strip .c-was{flex:0 1 auto;order:0}
+.theme-kraft.l-strip .c-save{display:none}
+
+</style>
+</head>
+<body>
+<section class="sheet" aria-label="Sheet 1 of 2"><svg class="marks" viewBox="0 0 210 297" aria-hidden="true"><path d="M15.00 22.50L15.00 26.00M15.00 271.00L15.00 274.50M105.00 22.50L105.00 26.00M105.00 271.00L105.00 274.50M195.00 22.50L195.00 26.00M195.00 271.00L195.00 274.50M9.00 28.50L12.50 28.50M197.50 28.50L201.00 28.50M9.00 148.50L12.50 148.50M197.50 148.50L201.00 148.50M9.00 268.50L12.50 268.50M197.50 268.50L201.00 268.50"/></svg>
+<article class="card theme-kraft l-talker is-sale" style="--x:15.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-staff-pick" dir="auto">Staff pick</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Odalys Penhallow</p><h2 class="c-name" dir="auto">The Cartographer of Small Hours</h2><p class="c-meta"><span class="c-origin" dir="auto">Paperback · 336 pages</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">A map-maker draws a town that only exists after midnight. I finished it on the night bus and missed my stop.</p><footer class="c-by" dir="auto">Priya</footer></blockquote><div class="c-buy"><p class="c-was"><span class="c-lbl" dir="auto">was</span> <s>£12.99</s></p><p class="c-price"><span class="c-lbl" dir="auto">now</span> <span class="cur">£</span><span class="int">9</span><span class="dec">.99</span></p><p class="c-save" dir="auto">Save 23%</p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<article class="card theme-kraft l-talker" style="--x:105.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-new" dir="auto">New</li><li class="c-tag t-staff-pick" dir="auto">Staff pick</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Rurik Dunmore</p><h2 class="c-name" dir="auto">Nine Winters at Harrow Light</h2><p class="c-meta"><span class="c-origin" dir="auto">Hardback · 288 pages</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Quiet, salty and kind. Read it with a flask of tea and nowhere to be.</p><footer class="c-by" dir="auto">Jonah</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">£</span><span class="int">16</span><span class="dec">.50</span></p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<article class="card theme-kraft l-talker" style="--x:15.00mm;--y:148.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Ines Calloway</p><h2 class="c-name" dir="auto">Marrow &amp; Moss</h2><p class="c-meta"><span class="c-origin" dir="auto">Paperback · 214 pages</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Short stories about people who talk to gardens. One of them made me cry on a Tuesday.</p><footer class="c-by" dir="auto">Mae</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">£</span><span class="int">8</span><span class="dec">.99</span></p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<article class="card theme-kraft l-talker is-sale" style="--x:105.00mm;--y:148.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-head"><p class="c-maker" dir="auto">Tomasz Verrill</p><h2 class="c-name" dir="auto">A Field Guide to Leaving</h2><p class="c-meta"><span class="c-origin" dir="auto">Paperback · 402 pages</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">A road novel with no villain, only weather. Funny in places you do not expect.</p><footer class="c-by" dir="auto">Priya</footer></blockquote><div class="c-buy"><p class="c-was"><span class="c-lbl" dir="auto">was</span> <s>£14.00</s></p><p class="c-price"><span class="c-lbl" dir="auto">now</span> <span class="cur">£</span><span class="int">11</span><span class="dec">.50</span></p><p class="c-save" dir="auto">Save 18%</p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<p class="slug" style="left:19.0mm" dir="auto">Lantern &amp; Quill Books · Shelf talker · 90 × 120 mm · A4 · sheet 1 of 2 · cut on the marks</p></section>
+<section class="sheet" aria-label="Sheet 2 of 2"><svg class="marks" viewBox="0 0 210 297" aria-hidden="true"><path d="M15.00 22.50L15.00 26.00M15.00 271.00L15.00 274.50M105.00 22.50L105.00 26.00M105.00 271.00L105.00 274.50M195.00 22.50L195.00 26.00M195.00 271.00L195.00 274.50M9.00 28.50L12.50 28.50M197.50 28.50L201.00 28.50M9.00 148.50L12.50 148.50M197.50 148.50L201.00 148.50M9.00 268.50L12.50 268.50M197.50 268.50L201.00 268.50"/></svg>
+<article class="card theme-kraft l-talker" style="--x:15.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-new" dir="auto">New</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Hester Quillfeather</p><h2 class="c-name" dir="auto">The Lamplighter&#39;s Almanac</h2><p class="c-meta"><span class="c-origin" dir="auto">Illustrated hardback · 160 pages</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Moon tables, folk sayings and ink drawings of owls. We keep a copy by the till.</p><footer class="c-by" dir="auto">Jonah</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">£</span><span class="int">19</span><span class="dec">.00</span></p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<article class="card theme-kraft l-talker" style="--x:105.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-staff-pick" dir="auto">Staff pick</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Bram Aldous</p><h2 class="c-name" dir="auto">Kettle Songs</h2><p class="c-meta"><span class="c-origin" dir="auto">Poetry · paperback</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Forty small poems about breakfast. Perfect for people who say they do not read poetry.</p><footer class="c-by" dir="auto">Mae</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">£</span><span class="int">7</span><span class="dec">.50</span></p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<article class="card theme-kraft l-talker" style="--x:15.00mm;--y:148.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-staff-pick" dir="auto">Staff pick</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Bram Aldous</p><h2 class="c-name" dir="auto">Kettle Songs</h2><p class="c-meta"><span class="c-origin" dir="auto">Poetry · paperback</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Forty small poems about breakfast. Perfect for people who say they do not read poetry.</p><footer class="c-by" dir="auto">Mae</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">£</span><span class="int">7</span><span class="dec">.50</span></p></div><p class="c-shop" dir="auto">Lantern &amp; Quill Books</p></div></article>
+<p class="slug" style="left:19.0mm" dir="auto">Lantern &amp; Quill Books · Shelf talker · 90 × 120 mm · A4 · sheet 2 of 2 · cut on the marks</p></section>
+<script>(function(){function wide(c,q){var e=c.querySelector(q);return !!e&&e.scrollWidth>e.clientWidth+1}
+function over(c){var i=c.firstElementChild;return i.scrollHeight>i.clientHeight+1||i.scrollWidth>i.clientWidth+1||wide(c,'.c-name')||wide(c,'.c-price')}
+function fit(){var bad=0,min=1;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');c.style.removeProperty('--kn');var k0=parseFloat(getComputedStyle(c).getPropertyValue('--kn'))||1,k=k0;while(wide(c,'.c-name')&&k>k0*0.55){k=Math.round((k-0.04*k0)*1000)/1000;c.style.setProperty('--kn',String(k));}while(over(c)&&s>0.5){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}if(over(c))bad++;if(s<min)min=s;});document.documentElement.setAttribute('data-scale',String(min));document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

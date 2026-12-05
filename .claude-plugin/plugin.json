@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "shelftalker-md",
+  "displayName": "Shelftalker MD",
+  "version": "0.1.0",
+  "description": "Turn a product list into shelf talkers and price tags for a small shop. Cut-to-size cards with crop marks on A4 or Letter, five themes. Install: /plugin marketplace add isatimur/shelftalker-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/shelftalker-md/",
+  "repository": "https://github.com/isatimur/shelftalker-md",
+  "license": "MIT",
+  "keywords": ["retail", "price-tags", "printable", "shelf-talker", "agent-skill", "claude-code"]
+}

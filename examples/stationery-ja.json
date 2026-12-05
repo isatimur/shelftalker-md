@@ -1,0 +1,69 @@
+{
+  "$schema": "../schema/shelftalker-md.schema.json",
+  "shop": "文具店 こもれび堂",
+  "currency": "JPY",
+  "lang": "ja",
+  "locale": "ja-JP",
+  "per": "100",
+  "theme": "minimal",
+  "layout": "talker",
+  "paper": "a4",
+  "products": [
+    {
+      "product": "方眼ノート A5",
+      "maker": "あさひ製紙",
+      "origin": "岐阜",
+      "size": "40枚",
+      "price": 480,
+      "note": "万年筆のインクがにじみにくい紙です。罫線が薄いので、図やメモにも使えます。",
+      "by": "ミナ",
+      "tags": ["staff pick"]
+    },
+    {
+      "product": "万年筆インク 瑠璃色",
+      "maker": "青灯工房",
+      "origin": "京都",
+      "size": "50 ml",
+      "price": 1650,
+      "note": "乾くと少し緑がかる深い青。手紙の書き出しにぴったりです。",
+      "by": "ケンジ",
+      "tags": ["new"]
+    },
+    {
+      "product": "和紙の便箋 桜",
+      "maker": "紙屋 小径",
+      "origin": "越前",
+      "size": "30枚",
+      "price": 690,
+      "was": 880,
+      "note": "手ざわりのやわらかな便箋です。春の手紙に。",
+      "by": "ミナ"
+    },
+    {
+      "product": "鉛筆 2B 十二本",
+      "maker": "あさひ製紙",
+      "origin": "東京",
+      "size": "12本",
+      "price": 540,
+      "note": "なめらかで折れにくい芯。机にひと箱あると安心です。",
+      "by": "ケンジ"
+    },
+    {
+      "product": "和綴じメモ帳",
+      "maker": "紙屋 小径",
+      "origin": "越前",
+      "size": "50枚",
+      "price": 420,
+      "tags": ["local"]
+    },
+    {
+      "product": "真鍮のしおり",
+      "maker": "青灯工房",
+      "origin": "京都",
+      "price": 880,
+      "note": "本に挟むと、細い金色の線になります。",
+      "by": "ミナ",
+      "tags": ["limited", "new"]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# Hofladen am Birkenweg: a fictional farm shop. German text, euros, unit prices per kilo and litre.
+$schema: ../schema/shelftalker-md.schema.json
+shop: Hofladen am Birkenweg
+currency: EUR
+lang: de
+locale: de-DE
+theme: rustic
+layout: talker
+paper: a4
+products:
+  - product: Streuobst-Apfelsaft
+    maker: Obsthof Lindenau
+    origin: Eigene Wiese
+    size: 1 l
+    price: 3.20
+    note: Naturtrüb, aus alten Sorten. Kalt aus dem Keller am besten.
+    by: Lena
+    tags: [local, vegan]
+  - product: Wildblütenhonig
+    maker: Imkerei Sonnenbrink
+    origin: Birkenweg
+    size: 500 g
+    price: 7.90
+    was: 8.90
+    note: Hell, mild, mit Lindenblüte. Für den Sonntagszopf.
+    by: Lena
+    tags: [local]
+  - product: Ziegen-Frischkäse
+    maker: Ziegenhof Brandt
+    origin: Nachbardorf
+    size: 150 g
+    price: 3.90
+    note: Cremig und frisch, mit Kräutern aus dem Garten.
+    by: Tobi
+    tags: [new, vegetarian]
+  - product: Roggenbrot, dunkel
+    maker: Backstube Eichhorn
+    origin: Steinofen
+    size: 750 g
+    price: 4.60
+    tags: [local]
+  - product: Rote Bete, Bund
+    maker: Gemüsehof Reuter
+    origin: Feld Nord
+    size: 1 kg
+    price: 2.80
+    note: Erdig und süß. Als Salat oder aus dem Ofen.
+    by: Tobi
+    tags: [organic, vegan]
+  - product: Kürbis-Chutney
+    maker: Hofküche Birkenweg
+    origin: Hausrezept
+    size: 220 ml
+    price: 4.50
+    was: 5.50
+    tags: [staff pick]
+  - product: Haferflocken, grob
+    maker: Mühle Wendland
+    origin: Mühle im Ort
+    size: 1 kg
+    price: 3.10
+    tags: [organic]
+  - product: Holunderblütensirup
+    maker: Obsthof Lindenau
+    origin: Eigene Hecke
+    size: 500 ml
+    price: 6.40
+    note: Mit Wasser, Sekt oder über Quark. Schmeckt nach Juni.
+    by: Lena
+    tags: [limited, local]

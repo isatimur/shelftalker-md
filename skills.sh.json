@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Shelftalker MD",
+      "description": "Turn a product list into shelf talkers and price tags for a small shop.",
+      "skills": ["shelftalker-md"]
+    }
+  ]
+}

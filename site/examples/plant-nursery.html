@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernbank Plant Nursery · Shelf talker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bevan&amp;family=Zilla+Slab:ital,wght@0,400;0,500;0,700;1,400&amp;family=Kalam:wght@400;700&amp;display=swap">
+<style>
+@page{size:215.9mm 279.4mm;margin:0}
+:root{--pw:215.9mm;--ph:279.4mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cdc8bf;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:32px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.sheet{position:relative;flex:none;width:var(--pw);height:var(--ph);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.18)}
+.marks{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph)}
+.marks path{fill:none;stroke:#000;stroke-width:.18;stroke-linecap:butt}
+.slug{position:absolute;bottom:4mm;font:5.5pt/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#6b6b6b;letter-spacing:.02em;white-space:nowrap}
+.card{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);overflow:hidden;font-size:calc(var(--fs) * var(--scale,1));line-height:1.2;overflow-wrap:anywhere;font-synthesis:none}
+.c-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--pad,1.4em);overflow:hidden}
+.c-in>*{flex:none;min-width:0}
+.c-note{flex:0 1 auto;min-height:0;margin-block:auto}
+.c-buy{margin-top:auto}
+.card.l-strip .c-buy{margin-top:0}
+.c-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35em}
+.c-buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .6em}
+.c-buy .c-unit{flex:1 1 100%}
+.c-price{white-space:nowrap}
+.c-name{display:block;overflow-wrap:normal;word-break:normal}
+.c-lbl{font-size:.7em}
+.c-price .c-lbl{display:none}
+.card{--kn:1;--kp:1;--kpad:1}
+.card.l-tag-l{--kn:1;--kp:1.1;--kpad:.9}
+.card.l-tag-m{--kn:1.05;--kp:1.25;--kpad:.8}
+.card.l-tag-s{--kn:1;--kp:1.3;--kpad:.7}
+.card.l-strip{--kn:1.05;--kp:1;--kpad:.9}
+.card.l-tag-l .c-note,.card.l-tag-m .c-note,.card.l-tag-s .c-note,.card.l-strip .c-note,.card.l-strip .c-shop{display:none}
+.card.l-tag-m .c-maker,.card.l-tag-m .c-origin,.card.l-tag-m .c-shop,.card.l-tag-m .c-save{display:none}
+.card.l-tag-m .c-tag:nth-child(n+2){display:none}
+.card.l-tag-s .c-top,.card.l-tag-s .c-maker,.card.l-tag-s .c-meta,.card.l-tag-s .c-shop,.card.l-tag-s .c-unit,.card.l-tag-s .c-save,.card.l-tag-s .c-lbl{display:none}
+.card.l-strip .c-tag:nth-child(n+2),.card.l-strip .c-maker,.card.l-strip .c-meta{display:none}
+.card.l-tag-s .c-was{font-size:1.25em}
+.card.l-strip .c-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:1em;row-gap:.3em}
+.card.l-strip .c-top{grid-area:1/1}
+.card.l-strip .c-head{grid-area:2/1;min-width:0}
+.card.l-strip .c-buy{grid-area:1/2/3/3;justify-content:flex-end;text-align:end}
+.card.l-strip .c-buy .c-unit{flex:1 1 100%}
+.pv{display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:2.2rem 2rem 1.8rem;background:#d9d4ca}
+.pv .set{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:1.6rem}
+.pv .card{position:relative;left:auto;top:auto;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 30px rgba(0,0,0,.2)}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+@media print{
+  html,body{width:var(--pw)}
+  body{display:block;background:none;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.theme-rustic{--pad:calc(1.85em * var(--kpad));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .4' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f2f4f0,#e8ebe6 45%,#dcdfd8);color:#352a20;font-family:"Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif}
+.theme-rustic .c-in::before{content:"";position:absolute;inset:.6em;border:.2em solid #8d2a21;border-radius:.3em;box-shadow:inset 0 0 0 .13em #e8ebe6,inset 0 0 0 .2em rgba(141,42,33,.4);pointer-events:none}
+.theme-rustic .c-in::after{content:"";position:absolute;inset:1.15em;pointer-events:none;
+  background-image:radial-gradient(circle,#4a3f35 0,#4a3f35 .2em,transparent .24em),radial-gradient(circle,#4a3f35 0,#4a3f35 .2em,transparent .24em),radial-gradient(circle,#4a3f35 0,#4a3f35 .2em,transparent .24em),radial-gradient(circle,#4a3f35 0,#4a3f35 .2em,transparent .24em);background-repeat:no-repeat;background-size:.6em .6em;background-position:left top,right top,left bottom,right bottom}
+.theme-rustic .c-tags{gap:.45em}
+.theme-rustic .c-tag{font:700 .7em/1 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;letter-spacing:.12em;text-transform:uppercase;background:#2f5233;color:#f4f6ef;padding:.45em .75em .4em;border-radius:.3em;outline:.1em dashed rgba(244,246,239,.7);outline-offset:-.3em}
+.theme-rustic .c-tag.t-new{background:#8d2a21}
+.theme-rustic .c-tag.t-staff-pick{background:#352a20}
+.theme-rustic .c-head{margin-top:1em}
+.theme-rustic .c-maker{font:italic 400 .9em/1.2 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;color:#2f5233}
+.theme-rustic .c-name{margin-top:.2em;font:400 calc(2em * var(--kn))/1.08 "Bevan","Rockwell","Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;color:#8d2a21;letter-spacing:.005em}
+.theme-rustic .c-meta{margin-top:.55em;font:500 .8em/1.2 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;letter-spacing:.06em;text-transform:uppercase}
+.theme-rustic .c-meta span+span::before{content:"\2022";margin-inline:.6em;color:#8d2a21}
+.theme-rustic .c-note{margin-inline:.1em;padding-inline-start:.9em;border-inline-start:.2em solid #8d2a21}
+.theme-rustic .c-text{font:400 1.2em/1.28 "Kalam","Segoe Print","Hiragino Maru Gothic ProN","Noto Sans JP","Noto Naskh Arabic",cursive}
+.theme-rustic .c-by{margin-top:.4em;font:700 .95em/1 "Kalam","Segoe Print","Hiragino Maru Gothic ProN","Noto Sans JP","Noto Naskh Arabic",cursive;color:#2f5233}
+.theme-rustic .c-by::before{content:"\2014\00a0"}
+.theme-rustic .c-buy{align-items:center;justify-content:space-between;gap:.2em .7em}
+.theme-rustic .c-price{font:400 calc(2.9em * var(--kp))/1 "Bevan","Rockwell","Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;color:#8d2a21;border:.09em solid #8d2a21;border-radius:.25em;padding:.12em .3em .08em;transform:rotate(-1.6deg);outline:.05em solid rgba(141,42,33,.55);outline-offset:.1em}
+.theme-rustic .c-price .cur{font-size:.55em;vertical-align:.5em;margin-inline-end:.08em}
+.theme-rustic .c-price .dec{font-size:.55em;vertical-align:.5em;margin-inline-start:.04em}
+.theme-rustic .c-was{order:-1;flex:1 1 100%;font:700 .85em/1 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;color:#2f5233}
+.theme-rustic .c-was s{text-decoration-thickness:.12em;text-decoration-color:#8d2a21}
+.theme-rustic .c-save{font:700 .78em/1 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;letter-spacing:.06em;text-transform:uppercase;background:#2f5233;color:#f4f6ef;padding:.5em .7em .45em;border-radius:2em}
+.theme-rustic .c-unit{font:italic 400 .8em/1.2 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif}
+.theme-rustic .c-shop{margin-top:.8em;text-align:center;font:700 .66em/1 "Zilla Slab","Rockwell",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif;letter-spacing:.24em;text-transform:uppercase;color:#2f5233}
+.theme-rustic.l-tag-l .c-name{font-size:calc(1.9em * var(--kn))}
+.theme-rustic.l-tag-m .c-in::before,.theme-rustic.l-tag-s .c-in::before{inset:.45em;border-width:.16em}
+.theme-rustic.l-tag-m .c-in::after,.theme-rustic.l-tag-s .c-in::after{display:none}
+.theme-rustic.l-tag-m .c-name{font-size:calc(1.9em * var(--kn))}
+.theme-rustic.l-tag-m .c-buy,.theme-rustic.l-tag-s .c-buy{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start}
+.theme-rustic.l-tag-s .c-name{font-size:calc(1.8em * var(--kn))}
+.theme-rustic.l-tag-s .c-price{font-size:calc(2.5em * var(--kp))}
+.theme-rustic.l-strip .c-in{padding:.9em 1.5em}
+.theme-rustic.l-strip .c-in::before{inset:.4em;border-width:.14em}
+.theme-rustic.l-strip .c-in::after{display:none}
+.theme-rustic.l-strip .c-head{margin-top:0}
+.theme-rustic.l-strip .c-name{font-size:calc(1.7em * var(--kn))}
+.theme-rustic.l-strip .c-meta{margin-top:.3em}
+.theme-rustic.l-strip .c-buy{justify-content:flex-end;gap:.1em .5em}
+.theme-rustic.l-strip .c-price{font-size:2.6em}
+.theme-rustic.l-strip .c-was{flex:0 1 auto;order:0}
+.theme-rustic.l-strip .c-save{display:none}
+
+</style>
+</head>
+<body>
+<section class="sheet" aria-label="Sheet 1 of 3"><svg class="marks" viewBox="0 0 215.9 279.4" aria-hidden="true"><path d="M17.95 13.70L17.95 17.20M17.95 262.20L17.95 265.70M107.95 13.70L107.95 17.20M107.95 262.20L107.95 265.70M197.95 13.70L197.95 17.20M197.95 262.20L197.95 265.70M11.95 19.70L15.45 19.70M200.45 19.70L203.95 19.70M11.95 139.70L15.45 139.70M200.45 139.70L203.95 139.70M11.95 259.70L15.45 259.70M200.45 259.70L203.95 259.70"/></svg>
+<article class="card theme-rustic l-talker" style="--x:17.95mm;--y:19.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-organic" dir="auto">Organic</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Melissa officinalis</p><h2 class="c-name" dir="auto">Lemon Balm</h2><p class="c-meta"><span class="c-origin" dir="auto">Grown on site</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Bees love it. Cut it back in June and it comes back greener.</p><footer class="c-by" dir="auto">Dana</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">6</span><span class="dec">.50</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker" style="--x:107.95mm;--y:19.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-organic" dir="auto">Organic</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Melissa officinalis</p><h2 class="c-name" dir="auto">Lemon Balm</h2><p class="c-meta"><span class="c-origin" dir="auto">Grown on site</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Bees love it. Cut it back in June and it comes back greener.</p><footer class="c-by" dir="auto">Dana</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">6</span><span class="dec">.50</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker is-sale" style="--x:17.95mm;--y:139.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-staff-pick" dir="auto">Staff pick</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Lavandula angustifolia</p><h2 class="c-name" dir="auto">Hidcote Lavender</h2><p class="c-meta"><span class="c-origin" dir="auto">Grown on site</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Full sun, poor soil, no fuss. Smells like a clean linen cupboard.</p><footer class="c-by" dir="auto">Dana</footer></blockquote><div class="c-buy"><p class="c-was"><span class="c-lbl" dir="auto">was</span> <s>$12.00</s></p><p class="c-price"><span class="c-lbl" dir="auto">now</span> <span class="cur">$</span><span class="int">9</span><span class="dec">.00</span></p><p class="c-save" dir="auto">Save 25%</p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker" style="--x:107.95mm;--y:139.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-new" dir="auto">New</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Asplenium scolopendrium</p><h2 class="c-name" dir="auto">Fern, Hart&#39;s Tongue</h2><p class="c-meta"><span class="c-origin" dir="auto">Shade house</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">Glossy fronds for the dark corner nothing else will grow in.</p><footer class="c-by" dir="auto">Rafael</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">14</span><span class="dec">.50</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<p class="slug" style="left:22.0mm" dir="auto">Fernbank Plant Nursery · Shelf talker · 90 × 120 mm · US Letter · sheet 1 of 3 · cut on the marks</p></section>
+<section class="sheet" aria-label="Sheet 2 of 3"><svg class="marks" viewBox="0 0 215.9 279.4" aria-hidden="true"><path d="M17.95 13.70L17.95 17.20M17.95 262.20L17.95 265.70M107.95 13.70L107.95 17.20M107.95 262.20L107.95 265.70M197.95 13.70L197.95 17.20M197.95 262.20L197.95 265.70M11.95 19.70L15.45 19.70M200.45 19.70L203.95 19.70M11.95 139.70L15.45 139.70M200.45 139.70L203.95 139.70M11.95 259.70L15.45 259.70M200.45 259.70L203.95 259.70"/></svg>
+<article class="card theme-rustic l-talker" style="--x:17.95mm;--y:19.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-vegan" dir="auto">Vegan</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Heirloom</p><h2 class="c-name" dir="auto">Sungold Tomato, Seedling</h2><p class="c-meta"><span class="c-origin" dir="auto">Grown on site</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">The sweetest cherry tomato we grow. Plant out after the last frost.</p><footer class="c-by" dir="auto">Rafael</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">4</span><span class="dec">.25</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker" style="--x:107.95mm;--y:19.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-vegan" dir="auto">Vegan</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Heirloom</p><h2 class="c-name" dir="auto">Sungold Tomato, Seedling</h2><p class="c-meta"><span class="c-origin" dir="auto">Grown on site</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">The sweetest cherry tomato we grow. Plant out after the last frost.</p><footer class="c-by" dir="auto">Rafael</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">4</span><span class="dec">.25</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker" style="--x:17.95mm;--y:139.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li><li class="c-tag t-vegan" dir="auto">Vegan</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Heirloom</p><h2 class="c-name" dir="auto">Sungold Tomato, Seedling</h2><p class="c-meta"><span class="c-origin" dir="auto">Grown on site</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">The sweetest cherry tomato we grow. Plant out after the last frost.</p><footer class="c-by" dir="auto">Rafael</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">4</span><span class="dec">.25</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker" style="--x:107.95mm;--y:139.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-new" dir="auto">New</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Seed packet</p><h2 class="c-name" dir="auto">Meadow Wildflower Mix</h2><p class="c-meta"><span class="c-size" dir="auto">400 pcs</span><span class="c-origin" dir="auto">Mixed annuals</span></p></div><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">3</span><span class="dec">.95</span></p><p class="c-unit" dir="auto">$0.01 / pc</p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<p class="slug" style="left:22.0mm" dir="auto">Fernbank Plant Nursery · Shelf talker · 90 × 120 mm · US Letter · sheet 2 of 3 · cut on the marks</p></section>
+<section class="sheet" aria-label="Sheet 3 of 3"><svg class="marks" viewBox="0 0 215.9 279.4" aria-hidden="true"><path d="M17.95 13.70L17.95 17.20M17.95 262.20L17.95 265.70M107.95 13.70L107.95 17.20M107.95 262.20L107.95 265.70M197.95 13.70L197.95 17.20M197.95 262.20L197.95 265.70M11.95 19.70L15.45 19.70M200.45 19.70L203.95 19.70M11.95 139.70L15.45 139.70M200.45 139.70L203.95 139.70M11.95 259.70L15.45 259.70M200.45 259.70L203.95 259.70"/></svg>
+<article class="card theme-rustic l-talker is-sale" style="--x:17.95mm;--y:19.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">Local</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Seed packet</p><h2 class="c-name" dir="auto">Dwarf Sunflower Seeds</h2><p class="c-meta"><span class="c-size" dir="auto">40 pcs</span><span class="c-origin" dir="auto">Saved from our own plants</span></p></div><div class="c-buy"><p class="c-was"><span class="c-lbl" dir="auto">was</span> <s>$3.25</s></p><p class="c-price"><span class="c-lbl" dir="auto">now</span> <span class="cur">$</span><span class="int">2</span><span class="dec">.50</span></p><p class="c-save" dir="auto">Save 23%</p><p class="c-unit" dir="auto">$0.06 / pc</p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<article class="card theme-rustic l-talker" style="--x:107.95mm;--y:19.70mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-staff-pick" dir="auto">Staff pick</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">Fernbank Workshop</p><h2 class="c-name" dir="auto">Terracotta Pot, 6 in</h2><p class="c-meta"><span class="c-origin" dir="auto">Hand thrown</span></p></div><div class="c-buy"><p class="c-price"><span class="cur">$</span><span class="int">11</span><span class="dec">.00</span></p></div><p class="c-shop" dir="auto">Fernbank Plant Nursery</p></div></article>
+<p class="slug" style="left:22.0mm" dir="auto">Fernbank Plant Nursery · Shelf talker · 90 × 120 mm · US Letter · sheet 3 of 3 · cut on the marks</p></section>
+<script>(function(){function wide(c,q){var e=c.querySelector(q);return !!e&&e.scrollWidth>e.clientWidth+1}
+function over(c){var i=c.firstElementChild;return i.scrollHeight>i.clientHeight+1||i.scrollWidth>i.clientWidth+1||wide(c,'.c-name')||wide(c,'.c-price')}
+function fit(){var bad=0,min=1;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');c.style.removeProperty('--kn');var k0=parseFloat(getComputedStyle(c).getPropertyValue('--kn'))||1,k=k0;while(wide(c,'.c-name')&&k>k0*0.55){k=Math.round((k-0.04*k0)*1000)/1000;c.style.setProperty('--kn',String(k));}while(over(c)&&s>0.5){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}if(over(c))bad++;if(s<min)min=s;});document.documentElement.setAttribute('data-scale',String(min));document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

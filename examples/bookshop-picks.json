@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/shelftalker-md.schema.json",
+  "shop": "Lantern & Quill Books",
+  "currency": "GBP",
+  "lang": "en",
+  "locale": "en-GB",
+  "theme": "kraft",
+  "layout": "talker",
+  "paper": "a4",
+  "products": [
+    {
+      "product": "The Cartographer of Small Hours",
+      "maker": "Odalys Penhallow",
+      "origin": "Paperback · 336 pages",
+      "price": 9.99,
+      "was": 12.99,
+      "note": "A map-maker draws a town that only exists after midnight. I finished it on the night bus and missed my stop.",
+      "by": "Priya",
+      "tags": ["staff pick"]
+    },
+    {
+      "product": "Nine Winters at Harrow Light",
+      "maker": "Rurik Dunmore",
+      "origin": "Hardback · 288 pages",
+      "price": 16.5,
+      "note": "Quiet, salty and kind. Read it with a flask of tea and nowhere to be.",
+      "by": "Jonah",
+      "tags": ["new", "staff pick"]
+    },
+    {
+      "product": "Marrow & Moss",
+      "maker": "Ines Calloway",
+      "origin": "Paperback · 214 pages",
+      "price": 8.99,
+      "note": "Short stories about people who talk to gardens. One of them made me cry on a Tuesday.",
+      "by": "Mae",
+      "tags": ["local"]
+    },
+    {
+      "product": "A Field Guide to Leaving",
+      "maker": "Tomasz Verrill",
+      "origin": "Paperback · 402 pages",
+      "price": 11.5,
+      "was": 14.0,
+      "note": "A road novel with no villain, only weather. Funny in places you do not expect.",
+      "by": "Priya"
+    },
+    {
+      "product": "The Lamplighter's Almanac",
+      "maker": "Hester Quillfeather",
+      "origin": "Illustrated hardback · 160 pages",
+      "price": 19.0,
+      "note": "Moon tables, folk sayings and ink drawings of owls. We keep a copy by the till.",
+      "by": "Jonah",
+      "tags": ["new"]
+    },
+    {
+      "product": "Kettle Songs",
+      "maker": "Bram Aldous",
+      "origin": "Poetry · paperback",
+      "price": 7.5,
+      "note": "Forty small poems about breakfast. Perfect for people who say they do not read poetry.",
+      "by": "Mae",
+      "tags": ["local", "staff pick"],
+      "copies": 2
+    }
+  ]
+}

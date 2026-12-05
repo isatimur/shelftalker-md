@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文具店 こもれび堂 · Shelf talker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--pw:210mm;--ph:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#cdc8bf;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:32px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.sheet{position:relative;flex:none;width:var(--pw);height:var(--ph);background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.18)}
+.marks{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph)}
+.marks path{fill:none;stroke:#000;stroke-width:.18;stroke-linecap:butt}
+.slug{position:absolute;bottom:4mm;font:5.5pt/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#6b6b6b;letter-spacing:.02em;white-space:nowrap}
+.card{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);overflow:hidden;font-size:calc(var(--fs) * var(--scale,1));line-height:1.2;overflow-wrap:anywhere;font-synthesis:none}
+.c-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--pad,1.4em);overflow:hidden}
+.c-in>*{flex:none;min-width:0}
+.c-note{flex:0 1 auto;min-height:0;margin-block:auto}
+.c-buy{margin-top:auto}
+.card.l-strip .c-buy{margin-top:0}
+.c-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.35em}
+.c-buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .6em}
+.c-buy .c-unit{flex:1 1 100%}
+.c-price{white-space:nowrap}
+.c-name{display:block;overflow-wrap:normal;word-break:normal}
+.c-lbl{font-size:.7em}
+.c-price .c-lbl{display:none}
+.card{--kn:1;--kp:1;--kpad:1}
+.card.l-tag-l{--kn:1;--kp:1.1;--kpad:.9}
+.card.l-tag-m{--kn:1.05;--kp:1.25;--kpad:.8}
+.card.l-tag-s{--kn:1;--kp:1.3;--kpad:.7}
+.card.l-strip{--kn:1.05;--kp:1;--kpad:.9}
+.card.l-tag-l .c-note,.card.l-tag-m .c-note,.card.l-tag-s .c-note,.card.l-strip .c-note,.card.l-strip .c-shop{display:none}
+.card.l-tag-m .c-maker,.card.l-tag-m .c-origin,.card.l-tag-m .c-shop,.card.l-tag-m .c-save{display:none}
+.card.l-tag-m .c-tag:nth-child(n+2){display:none}
+.card.l-tag-s .c-top,.card.l-tag-s .c-maker,.card.l-tag-s .c-meta,.card.l-tag-s .c-shop,.card.l-tag-s .c-unit,.card.l-tag-s .c-save,.card.l-tag-s .c-lbl{display:none}
+.card.l-strip .c-tag:nth-child(n+2),.card.l-strip .c-maker,.card.l-strip .c-meta{display:none}
+.card.l-tag-s .c-was{font-size:1.25em}
+.card.l-strip .c-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:1em;row-gap:.3em}
+.card.l-strip .c-top{grid-area:1/1}
+.card.l-strip .c-head{grid-area:2/1;min-width:0}
+.card.l-strip .c-buy{grid-area:1/2/3/3;justify-content:flex-end;text-align:end}
+.card.l-strip .c-buy .c-unit{flex:1 1 100%}
+.pv{display:flex;flex-direction:column;align-items:center;gap:1.1rem;padding:2.2rem 2rem 1.8rem;background:#d9d4ca}
+.pv .set{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:1.6rem}
+.pv .card{position:relative;left:auto;top:auto;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 30px rgba(0,0,0,.2)}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+body.previews{flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+@media print{
+  html,body{width:var(--pw)}
+  body{display:block;background:none;padding:0}
+  .sheet{box-shadow:none;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+
+.theme-minimal{--pad:calc(1.5em * var(--kpad));background:#efeeeb;color:#111111;font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Noto Sans JP","Noto Sans Arabic",sans-serif}
+.theme-minimal .c-in::before{content:"";position:absolute;inset:.55em;border:.06em solid #111111;pointer-events:none}
+.theme-minimal .c-in{padding:calc(1.9em * var(--kpad))}
+.theme-minimal .c-top{order:0;padding-bottom:.7em;border-bottom:.06em solid #111111}
+.theme-minimal .c-tags{gap:.3em .8em}
+.theme-minimal .c-tag{font:500 .62em/1 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.12em;text-transform:uppercase}
+.theme-minimal .c-tag::before{content:"";display:inline-block;width:.6em;height:.6em;margin-inline-end:.55em;background:#1f35d8;vertical-align:-.02em}
+.theme-minimal .c-head{margin-top:1em}
+.theme-minimal .c-maker{font:500 .62em/1.3 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6b6b68}
+.theme-minimal .c-name{margin-top:.35em;font-weight:600;font-size:calc(2.35em * var(--kn));line-height:1;letter-spacing:-.03em}
+.theme-minimal .c-meta{margin-top:.7em;font:400 .62em/1.4 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.1em;text-transform:uppercase;color:#6b6b68}
+.theme-minimal .c-meta span+span::before{content:"  /  "}
+.theme-minimal .c-note{margin-block:auto;padding-top:.75em;font-family:"Instrument Serif","Iowan Old Style",Georgia,"Hiragino Mincho ProN","Noto Serif JP","Noto Naskh Arabic",serif}
+.theme-minimal .c-text{font-size:1.5em;font-style:italic;line-height:1.12}
+.theme-minimal .c-by{margin-top:.6em;font:500 .6em/1 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6b6b68}
+.theme-minimal .c-by::before{content:"— "}
+.theme-minimal .c-buy{border-top:.06em solid #111111;padding-top:.7em;align-items:flex-end;justify-content:space-between}
+.theme-minimal .c-price{font-weight:500;font-size:calc(3.4em * var(--kp));line-height:.9;letter-spacing:-.045em;color:#1f35d8;font-variant-numeric:tabular-nums}
+.theme-minimal .c-price .cur{font-size:.42em;vertical-align:top;position:relative;top:.12em;margin-inline-end:.1em;letter-spacing:0}
+.theme-minimal .c-price .dec{font-size:.42em;vertical-align:top;position:relative;top:.12em;letter-spacing:0}
+.theme-minimal .c-was{order:2;font:400 .66em/1 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;color:#6b6b68;align-self:flex-end;margin-inline-start:auto}
+.theme-minimal .c-was s{text-decoration-thickness:.07em}
+.theme-minimal .c-save{order:3;font:500 .6em/1 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.1em;text-transform:uppercase;background:#111111;color:#efeeeb;padding:.5em .7em .45em}
+.theme-minimal .c-unit{font:400 .62em/1.3 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.06em;color:#6b6b68}
+.theme-minimal .c-shop{margin-top:.8em;font:500 .56em/1 "IBM Plex Mono","SF Mono",Menlo,"Hiragino Sans","Noto Sans JP",monospace;letter-spacing:.2em;text-transform:uppercase;color:#6b6b68}
+.theme-minimal.l-tag-l .c-name{font-size:calc(2.2em * var(--kn))}
+.theme-minimal.l-tag-m .c-in::before,.theme-minimal.l-tag-s .c-in::before{inset:.45em}
+.theme-minimal.l-tag-m .c-in,.theme-minimal.l-tag-s .c-in{padding:calc(1.5em * var(--kpad))}
+.theme-minimal.l-tag-m .c-top{padding-bottom:.5em}
+.theme-minimal.l-tag-m .c-name{font-size:calc(2.2em * var(--kn))}
+.theme-minimal.l-tag-s .c-name{font-size:calc(2.2em * var(--kn))}
+.theme-minimal.l-tag-s .c-price{font-size:calc(3.1em * var(--kp))}
+.theme-minimal.l-tag-s .c-buy,.theme-minimal.l-tag-m .c-buy{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:.2em}
+.theme-minimal.l-tag-s .c-was{margin-inline-start:0}
+.theme-minimal.l-strip .c-in{padding:.7em 1.4em}
+.theme-minimal.l-strip .c-in::before{inset:.4em}
+.theme-minimal.l-strip .c-top{border:0;padding:0}
+.theme-minimal.l-strip .c-head{margin-top:0}
+.theme-minimal.l-strip .c-name{font-size:calc(1.85em * var(--kn))}
+.theme-minimal.l-strip .c-buy{border-top:0;padding-top:0;justify-content:flex-end;align-items:baseline}
+.theme-minimal.l-strip .c-price{font-size:3.1em}
+.theme-minimal.l-strip .c-was{margin-inline-start:0}
+.theme-minimal.l-strip .c-save{display:none}
+
+</style>
+</head>
+<body>
+<section class="sheet" aria-label="Sheet 1 of 2"><svg class="marks" viewBox="0 0 210 297" aria-hidden="true"><path d="M15.00 22.50L15.00 26.00M15.00 271.00L15.00 274.50M105.00 22.50L105.00 26.00M105.00 271.00L105.00 274.50M195.00 22.50L195.00 26.00M195.00 271.00L195.00 274.50M9.00 28.50L12.50 28.50M197.50 28.50L201.00 28.50M9.00 148.50L12.50 148.50M197.50 148.50L201.00 148.50M9.00 268.50L12.50 268.50M197.50 268.50L201.00 268.50"/></svg>
+<article class="card theme-minimal l-talker" style="--x:15.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-staff-pick" dir="auto">スタッフおすすめ</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">あさひ製紙</p><h2 class="c-name" dir="auto">方眼ノート A5</h2><p class="c-meta"><span class="c-size" dir="auto">40枚</span><span class="c-origin" dir="auto">岐阜</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">万年筆のインクがにじみにくい紙です。罫線が薄いので、図やメモにも使えます。</p><footer class="c-by" dir="auto">ミナ</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">¥</span><span class="int">480</span></p><p class="c-unit" dir="auto">¥12 / 個</p></div><p class="c-shop" dir="auto">文具店 こもれび堂</p></div></article>
+<article class="card theme-minimal l-talker" style="--x:105.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-new" dir="auto">新入荷</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">青灯工房</p><h2 class="c-name" dir="auto">万年筆インク 瑠璃色</h2><p class="c-meta"><span class="c-size" dir="auto">50 ml</span><span class="c-origin" dir="auto">京都</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">乾くと少し緑がかる深い青。手紙の書き出しにぴったりです。</p><footer class="c-by" dir="auto">ケンジ</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">¥</span><span class="int">1,650</span></p><p class="c-unit" dir="auto">¥3,300 / 100 ml</p></div><p class="c-shop" dir="auto">文具店 こもれび堂</p></div></article>
+<article class="card theme-minimal l-talker is-sale" style="--x:15.00mm;--y:148.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-head"><p class="c-maker" dir="auto">紙屋 小径</p><h2 class="c-name" dir="auto">和紙の便箋 桜</h2><p class="c-meta"><span class="c-size" dir="auto">30枚</span><span class="c-origin" dir="auto">越前</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">手ざわりのやわらかな便箋です。春の手紙に。</p><footer class="c-by" dir="auto">ミナ</footer></blockquote><div class="c-buy"><p class="c-was"><span class="c-lbl" dir="auto">通常</span> <s>¥880</s></p><p class="c-price"><span class="c-lbl" dir="auto">特価</span> <span class="cur">¥</span><span class="int">690</span></p><p class="c-save" dir="auto">22%OFF</p><p class="c-unit" dir="auto">¥23 / 個</p></div><p class="c-shop" dir="auto">文具店 こもれび堂</p></div></article>
+<article class="card theme-minimal l-talker" style="--x:105.00mm;--y:148.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-head"><p class="c-maker" dir="auto">あさひ製紙</p><h2 class="c-name" dir="auto">鉛筆 2B 十二本</h2><p class="c-meta"><span class="c-size" dir="auto">12本</span><span class="c-origin" dir="auto">東京</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">なめらかで折れにくい芯。机にひと箱あると安心です。</p><footer class="c-by" dir="auto">ケンジ</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">¥</span><span class="int">540</span></p><p class="c-unit" dir="auto">¥45 / 個</p></div><p class="c-shop" dir="auto">文具店 こもれび堂</p></div></article>
+<p class="slug" style="left:19.0mm" dir="auto">文具店 こもれび堂 · Shelf talker · 90 × 120 mm · A4 · sheet 1 of 2 · cut on the marks</p></section>
+<section class="sheet" aria-label="Sheet 2 of 2"><svg class="marks" viewBox="0 0 210 297" aria-hidden="true"><path d="M15.00 22.50L15.00 26.00M15.00 271.00L15.00 274.50M105.00 22.50L105.00 26.00M105.00 271.00L105.00 274.50M195.00 22.50L195.00 26.00M195.00 271.00L195.00 274.50M9.00 28.50L12.50 28.50M197.50 28.50L201.00 28.50M9.00 148.50L12.50 148.50M197.50 148.50L201.00 148.50M9.00 268.50L12.50 268.50M197.50 268.50L201.00 268.50"/></svg>
+<article class="card theme-minimal l-talker" style="--x:15.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-local" dir="auto">地元産</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">紙屋 小径</p><h2 class="c-name" dir="auto">和綴じメモ帳</h2><p class="c-meta"><span class="c-size" dir="auto">50枚</span><span class="c-origin" dir="auto">越前</span></p></div><div class="c-buy"><p class="c-price"><span class="cur">¥</span><span class="int">420</span></p><p class="c-unit" dir="auto">¥8 / 個</p></div><p class="c-shop" dir="auto">文具店 こもれび堂</p></div></article>
+<article class="card theme-minimal l-talker" style="--x:105.00mm;--y:28.50mm;--w:90mm;--h:120mm;--fs:3.6000mm"><div class="c-in"><div class="c-top"><ul class="c-tags"><li class="c-tag t-limited" dir="auto">限定</li><li class="c-tag t-new" dir="auto">新入荷</li></ul></div><div class="c-head"><p class="c-maker" dir="auto">青灯工房</p><h2 class="c-name" dir="auto">真鍮のしおり</h2><p class="c-meta"><span class="c-origin" dir="auto">京都</span></p></div><blockquote class="c-note"><p class="c-text" dir="auto">本に挟むと、細い金色の線になります。</p><footer class="c-by" dir="auto">ミナ</footer></blockquote><div class="c-buy"><p class="c-price"><span class="cur">¥</span><span class="int">880</span></p></div><p class="c-shop" dir="auto">文具店 こもれび堂</p></div></article>
+<p class="slug" style="left:19.0mm" dir="auto">文具店 こもれび堂 · Shelf talker · 90 × 120 mm · A4 · sheet 2 of 2 · cut on the marks</p></section>
+<script>(function(){function wide(c,q){var e=c.querySelector(q);return !!e&&e.scrollWidth>e.clientWidth+1}
+function over(c){var i=c.firstElementChild;return i.scrollHeight>i.clientHeight+1||i.scrollWidth>i.clientWidth+1||wide(c,'.c-name')||wide(c,'.c-price')}
+function fit(){var bad=0,min=1;document.querySelectorAll('.card').forEach(function(c){var s=1;c.style.setProperty('--scale','1');c.style.removeProperty('--kn');var k0=parseFloat(getComputedStyle(c).getPropertyValue('--kn'))||1,k=k0;while(wide(c,'.c-name')&&k>k0*0.55){k=Math.round((k-0.04*k0)*1000)/1000;c.style.setProperty('--kn',String(k));}while(over(c)&&s>0.5){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}if(over(c))bad++;if(s<min)min=s;});document.documentElement.setAttribute('data-scale',String(min));document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://isatimur.github.io/shelftalker-md/schema.json",
+  "title": "Shelftalker MD product list",
+  "description": "A product list for shelf talkers, price tags and shelf-edge strips. JSON or YAML; CSV holds only the products.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["products"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "shop": { "type": "string", "maxLength": 60, "description": "The shop name printed on the cards." },
+    "currency": { "type": "string", "description": "An ISO 4217 code (EUR, GBP, USD, JPY) or a symbol: € £ $ ¥." },
+    "locale": { "type": "string", "description": "Number format, such as en-GB or de-DE. Default: the language." },
+    "lang": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "description": "Language of the cards. Default en." },
+    "theme": { "enum": ["kraft", "chalk", "market", "minimal", "rustic"] },
+    "layout": { "enum": ["talker", "tag-l", "tag-m", "tag-s", "strip"] },
+    "paper": { "enum": ["a4", "letter"] },
+    "per": { "enum": ["base", "100"], "description": "Unit price per kg and L (base), or per 100 g and 100 ml." },
+    "words": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "save": { "type": "string", "maxLength": 40 },
+        "was": { "type": "string", "maxLength": 40 },
+        "now": { "type": "string", "maxLength": 40 },
+        "pc": { "type": "string", "maxLength": 40 }
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["product", "price"],
+        "properties": {
+          "product": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "price": { "type": ["number", "string"], "minimum": 0, "description": "What the customer pays now. A plain number." },
+          "was": { "type": ["number", "string"], "minimum": 0, "description": "The original price of a sale. Never lower than price." },
+          "size": { "type": "string", "maxLength": 30, "description": "Such as 750 ml, 500 g, 6 x 33 cl. Gives the unit price." },
+          "unit_price": { "type": "string", "maxLength": 40, "description": "Your own unit price text. Wins over the computed one." },
+          "maker": { "type": "string", "maxLength": 60 },
+          "origin": { "type": "string", "maxLength": 60 },
+          "note": { "type": "string", "maxLength": 220, "description": "The staff note. Prints on the talker layout." },
+          "by": { "type": "string", "maxLength": 40 },
+          "tags": { "type": "array", "maxItems": 4, "items": { "type": "string", "maxLength": 24 } },
+          "copies": { "type": "integer", "minimum": 1, "maximum": 100 }
+        }
+      }
+    }
+  }
+}
